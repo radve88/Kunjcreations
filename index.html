@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kunj Creations — Our Style Your Story | Draft 1</title>
+  <!-- Load Tailwind CSS for responsive layout & spacing -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Cormorant Garamond for boutique editorial headings & Inter for crisp UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Safely apply Tailwind theme config even if the external CDN script is delayed or blocked in sandboxed previews
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            sand: '#F2EBE1',
+            plum: '#5C2334',
+            plumDark: '#3F1522',
+            gold: '#C8963E',
+            goldLight: '#E5C482',
+            charcoal: '#231F20',
+            muted: '#635A5C'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom boutique styles, smooth transitions, and toast animations */
+    body {
+      background-color: #FAF7F2;
+      color: #231F20;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    }
+/* ... existing code ... -->
+<body class="bg-ivory text-charcoal min-h-screen flex flex-col">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-plum text-ivory text-xs sm:text-sm py-2 px-4 text-center tracking-wide border-b border-gold/40">
+    Pan-India Shipping &bull; Handcrafted Couture from <span class="text-goldLight font-semibold">Rajarampuri, Kolhapur</span> &bull; Custom Fit Available
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-md border-b border-plum/15 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center justify-between gap-3">
+
+        <!-- Circular Monogram Logo + Brand Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onclick="openLogoModal()"
+            title="Click to swap or upload logo"
+            class="relative group shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-gold bg-white shadow-sm flex items-center justify-center overflow-hidden focus:outline-none focus:ring-2 focus:ring-gold"
+          >
+            <!-- Local or Uploaded Logo Image (defaults to ./images/logo.jpg) -->
+            <img
+              id="headerLogoImg"
+              src="./images/logo.jpg"
+              alt="Kunj Creation Logo"
+              class="w-full h-full object-cover"
+              onerror="handleLogoError()"
+            />
+            <!-- Default Crisp SVG Circular Monogram Fallback if ./images/logo.jpg is missing -->
+            <svg id="headerLogoFallback" viewBox="0 0 100 100" class="w-full h-full p-1 hidden" aria-label="Kunj Creation Monogram">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#5C2334" stroke-width="2.2" />
+              <circle cx="50" cy="50" r="41" fill="none" stroke="#C8963E" stroke-width="1" stroke-dasharray="3 2" />
+              <text x="50" y="54" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="34" font-weight="700" fill="#5C2334">KC</text>
+              <text x="50" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" font-weight="600" letter-spacing="1.8" fill="#C8963E">KUNJ</text>
+            </svg>
+            <span class="absolute inset-0 bg-plum/75 text-ivory text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              Swap Logo
+            </span>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-plum leading-none tracking-tight truncate">
+                Kunj Creation
+              </h1>
+              <span class="hidden md:inline-block text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sand text-plum border border-gold/40 font-medium">
+                Aarnika by Kunj
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm italic font-display text-muted mt-0.5 truncate">
+              Our Style Your Story &bull; 5th Lane, Rajarampuri
+            </p>
+          </div>
+        </div>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input
+        <!-- Right Controls: Merchant/Admin Mode Toggle + Wishlist + Bag Button -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            id="merchantModeBtn"
+            type="button"
+            onclick="toggleMerchantMode()"
+            class="px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-plum/30 bg-sand text-plum hover:bg-plum hover:text-ivory transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span class="hidden sm:inline" id="merchantModeLabel">Merchant Mode: Off</span>
+            <span class="sm:hidden" id="merchantModeShortLabel">Edit</span>
+          </button>
+
+          <button
+            id="wishlistFilterBtn"
+            type="button"
+            onclick="toggleWishlistFilter()"
+            title="View Saved Wishlist"
+            class="relative px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-plum/25 bg-ivory text-plum hover:bg-sand transition-colors flex items-center gap-1.5"
+          >
+            <svg id="headerWishlistIcon" class="w-4 h-4 text-plum" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="wishlistCountBadge" class="text-xs font-bold">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openBagDrawer()"
+            class="relative px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-plum text-ivory hover:bg-plumDark transition-colors shadow-sm flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Bag</span>
+            <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-charcoal text-xs font-bold">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="mt-2.5 lg:hidden">
+        <div class="relative w-full">
+          <input
+            id="mobileSearchInput"
+            type="text"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search dresses, sarees, ethnic, jewellery..."
+            class="w-full rounded-full bg-sand border border-plum/20 focus:border-plum focus:ring-2 focus:ring-gold/40 pl-4 pr-9 py-2 text-sm text-charcoal placeholder:text-muted/80 focus:outline-none"
+          />
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-plum/70 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Category Navigation Strip -->
+      <nav aria-label="Product Categories" class="mt-3 pt-2.5 border-t border-plum/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div id="categoryNavButtons" class="flex items-center gap-2"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Merchant / Admin Control Bar (Visible when Merchant Mode is toggled ON) -->
+  <section id="merchantToolbar" class="hidden bg-sand border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+            <h2 class="font-display text-xl font-bold text-plum">Merchant &amp; Photo Studio Controls</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-muted mt-0.5">
+            Click <strong class="text-charcoal">Edit Photo</strong> on any product card to upload from your device or paste a photo URL live, swap the circular logo, add a new piece, or fire a live purchase notification.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openLogoModal()"
+            class="px-3.5 py-2 rounded-lg bg-ivory border border-plum/25 text-plum text-xs sm:text-sm font-medium hover:bg-plum/5 transition"
+          >
+            Upload / Swap Logo
+          </button>
+          <button
+            type="button"
+            onclick="openAddProductModal()"
+            class="px-3.5 py-2 rounded-lg bg-plum text-ivory text-xs sm:text-sm font-medium hover:bg-plumDark transition shadow-sm"
+          >
+            + Add Boutique Product
+          </button>
+          <button
+            type="button"
+            onclick="triggerPurchaseAlert(true)"
+            class="px-3.5 py-2 rounded-lg bg-gold text-charcoal text-xs sm:text-sm font-semibold hover:bg-goldLight transition shadow-sm"
+          >
+            Trigger Purchase Alert
+          </button>
+          <button
+            type="button"
+            onclick="resetDemoData()"
+            class="px-3 py-2 rounded-lg bg-ivory border border-red-900/20 text-red-900 text-xs font-medium hover:bg-red-50 transition"
+          >
+            Reset Draft Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Banner -->
+  <section class="relative bg-sand border-b border-plum/15 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory border border-gold/50 text-xs font-semibold text-plum tracking-wide uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          Handpicked Boutique Edit · Kolhapur
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-plum leading-[1.08]">
+          Crafted for Celebrations, <span class="italic font-medium text-charcoal">Styled for Your Story.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+          Explore breathable pure cotton everyday dresses, festive Russian silk ensembles, contemporary Indo-Western silhouettes, designer sarees, and statement jewellery curated by Kunjal at <strong class="text-charcoal">Kunj Creations</strong>.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#catalogGridSection"
+            onclick="selectCategory('All')"
+            class="px-6 py-3 rounded-full bg-plum text-ivory text-sm font-semibold hover:bg-plumDark transition shadow-sm"
+          >
+            Explore Collection
+          </a>
+          <button
+            type="button"
+            onclick="toggleMerchantMode()"
+            class="px-5 py-3 rounded-full bg-ivory border border-gold text-plum text-sm font-semibold hover:bg-gold/15 transition"
+          >
+            Try Live Photo Editing
+          </button>
+        </div>
+      </div>
+
+      <!-- Editorial Feature Card -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl bg-ivory p-3 sm:p-4 border border-gold/40 shadow-md">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden bg-sand relative">
+            <img
+              src="./images/ethnic-1.jpg"
+              onerror="this.onerror=null;this.src=buildFashionFallbackSvg('Kunj Creation','Festive & Ethnic Edit','5th Lane, Rajarampuri');"
+              alt="Kunj Creation Festive & Ethnic Edit"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute bottom-3 left-3 right-3 bg-ivory/95 backdrop-blur-sm rounded-xl p-3 border border-gold/40 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-gold font-bold">Pure Cotton &amp; Festive Edit</p>
+                <p class="font-display text-lg font-bold text-plum leading-tight">Hand-Embroidered Dresses from ₹2,000</p>
+              </div>
+              <button
+                type="button"
+                onclick="selectCategory('Designer Wear Dresses'); scrollToCatalog();"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-plum text-ivory text-xs font-semibold hover:bg-plumDark"
+              >
+                Shop Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="catalogGridSection" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Section Heading & Active Filter Info -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-gold font-bold">Curated Storefront</p>
+        <h2 id="activeCategoryHeading" class="font-display text-3xl sm:text-4xl font-bold text-plum">
+          All Boutique Creations
+        </h2>
+      </div>
+      <div class="flex items-center gap-3 text-sm text-muted">
+        <span id="catalogCountLabel">Showing 0 items</span>
+        <button
+          id="clearFiltersBtn"
+          type="button"
+          onclick="clearFilters()"
+          class="hidden text-xs font-semibold text-plum underline hover:text-gold"
+        >
+          Clear filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Product Grid (2 columns on mobile, 3-4 columns on desktop) -->
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="emptyCatalogState" class="hidden rounded-2xl bg-sand border border-plum/15 p-10 text-center my-6">
+      <p class="font-display text-2xl font-bold text-plum">No pieces match your current filter</p>
+      <p class="text-sm text-muted mt-1">Try another category or clear your search term to view all Kunj Creation outfits.</p>
+      <button
+        type="button"
+        onclick="clearFilters()"
+        class="mt-4 px-5 py-2 rounded-full bg-plum text-ivory text-sm font-semibold hover:bg-plumDark"
+      >
+        Show All Creations
+      </button>
+    </div>
+
+    <!-- Boutique Service Highlights Strip -->
+    <section class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      <div class="rounded-2xl bg-sand border border-gold/40 p-4 flex items-start gap-3">
+        <span class="w-9 h-9 rounded-full bg-plum text-goldLight flex items-center justify-center shrink-0 font-bold text-sm">01</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-plum leading-snug">100% Women-Led Boutique</h3>
+          <p class="text-xs text-muted mt-0.5">Curated with care by Kunjal at Rajarampuri, Kolhapur.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-sand border border-gold/40 p-4 flex items-start gap-3">
+        <span class="w-9 h-9 rounded-full bg-plum text-goldLight flex items-center justify-center shrink-0 font-bold text-sm">02</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-plum leading-snug">Custom Tailoring &amp; Fit</h3>
+          <p class="text-xs text-muted mt-0.5">XS to XXL sizing plus bespoke margin adjustments.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-sand border border-gold/40 p-4 flex items-start gap-3">
+        <span class="w-9 h-9 rounded-full bg-plum text-goldLight flex items-center justify-center shrink-0 font-bold text-sm">03</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-plum leading-snug">Pan-India Express Delivery</h3>
+          <p class="text-xs text-muted mt-0.5">Tracked courier dispatch across all Indian pin codes.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-sand border border-gold/40 p-4 flex items-start gap-3">
+        <span class="w-9 h-9 rounded-full bg-plum text-goldLight flex items-center justify-center shrink-0 font-bold text-sm">04</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-plum leading-snug">Direct WhatsApp Styling</h3>
+          <p class="text-xs text-muted mt-0.5">Live video call &amp; fabric close-up support before order.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies, Terms & Netlify-to-Hostinger Blueprint Section -->
+    <section id="policiesAndMigration" class="mt-14 pt-10 border-t border-plum/15 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-gold font-bold">Boutique Transparency &amp; Launch Plan</p>
+          <h2 class="font-display text-3xl font-bold text-plum">Terms of Business, Policies &amp; Hostinger Roadmap</h2>
+        </div>
+        <button
+          type="button"
+          onclick="openPolicyModal('shipping')"
+          class="self-start md:self-auto px-4 py-2 rounded-full bg-sand border border-plum/25 text-plum text-xs sm:text-sm font-semibold hover:bg-plum hover:text-ivory transition"
+        >
+          Open Full Policy Viewer
+        </button>
+      </div>
+
+      <!-- 4 Policy Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-sand border border-plum/15 p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-plum">Shipping &amp; Delivery</h3>
+            <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+              Pan-India shipping from Kolhapur. Ready-to-ship pieces dispatch within 24–48 hours; bespoke or festive orders carry clear dispatch windows.
+            </p>
+          </div>
+          <button type="button" onclick="openPolicyModal('shipping')" class="mt-4 text-left text-xs font-semibold text-plum underline hover:text-gold">
+            Read Shipping Policy →
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-sand border border-plum/15 p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-plum">Returns &amp; Exchanges</h3>
+            <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+              Size or transit-damaged exchange requests within 48 hours of delivery with an unedited opening video. Final-sale and custom-stitched items are non-returnable.
+            </p>
+          </div>
+          <button type="button" onclick="openPolicyModal('returns')" class="mt-4 text-left text-xs font-semibold text-plum underline hover:text-gold">
+            Read Exchange Terms →
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-sand border border-plum/15 p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-plum">Privacy Policy</h3>
+            <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+              Customer contact details and delivery addresses are used strictly for order fulfillment, dispatch updates, and requested boutique support.
+            </p>
+          </div>
+          <button type="button" onclick="openPolicyModal('privacy')" class="mt-4 text-left text-xs font-semibold text-plum underline hover:text-gold">
+            Read Privacy Policy →
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-sand border border-plum/15 p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-plum">Terms of Service</h3>
+            <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+              Handcrafted fabrics and natural dyes may show slight weave or shade variations across screens. Prices are listed in INR (₹) inclusive/exclusive of applicable charges at checkout.
+            </p>
+          </div>
+          <button type="button" onclick="openPolicyModal('terms')" class="mt-4 text-left text-xs font-semibold text-plum underline hover:text-gold">
+            Read Terms of Service →
+          </button>
+        </div>
+      </div>
+
+      <!-- Netlify Draft 1 to Hostinger Migration Note -->
+      <div class="rounded-2xl bg-sand border border-gold/50 p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-plum text-goldLight flex items-center justify-center shrink-0 font-display font-bold text-lg">
+            H
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-display text-2xl font-bold text-plum">
+              Netlify Draft 1 → Hostinger Production &amp; Database Note
+            </h3>
+            <p class="text-xs sm:text-sm text-charcoal/90 leading-relaxed">
+              <strong>Current Draft (Netlify):</strong> Logo swaps, product photo edits, new items, and bag items persist locally in your browser (<code class="px-1.5 py-0.5 rounded bg-ivory text-plum text-xs">localStorage</code>) so you and Kunjal can test every interaction immediately without backend setup.
+            </p>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              <strong>Next Step on Hostinger (2-Year Hosting &amp; Domain):</strong> Once Kunjal approves the draft, we connect the photo uploader and live purchase notification feed to a small <strong>MySQL database</strong> on Hostinger (via lightweight PHP endpoints or WooCommerce on <code class="text-plum font-medium">aarnikabykunj.com</code>) so uploaded photos and real customer orders are stored permanently on the server.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-plum text-ivory border-t-4 border-gold mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h3 class="font-display text-2xl font-bold text-goldLight">Kunj Creations</h3>
+        <p class="italic font-display text-base text-ivory/90 mt-0.5">Our Style Your Story</p>
+        <p class="text-ivory/80 text-xs mt-3 leading-relaxed">
+          Boutique Ethnic Wear, Designer Sarees, Indo-Western Outfits, Dresses &amp; Jewellery.<br />
+          5th Lane, Rajarampuri, Kolhapur · Brand Ref: Aarnika by Kunj
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold uppercase tracking-wider text-xs text-goldLight mb-3">Policies &amp; Info</h4>
+        <ul class="space-y-2 text-xs text-ivory/85">
+          <li><button type="button" onclick="openPolicyModal('shipping')" class="hover:text-goldLight underline-offset-2 hover:underline">Shipping &amp; Delivery</button></li>
+          <li><button type="button" onclick="openPolicyModal('returns')" class="hover:text-goldLight underline-offset-2 hover:underline">Returns &amp; Exchanges</button></li>
+          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-goldLight underline-offset-2 hover:underline">Privacy Policy</button></li>
+          <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-goldLight underline-offset-2 hover:underline">Terms of Service</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold uppercase tracking-wider text-xs text-goldLight mb-3">Live Social Proof Feed</h4>
+        <p class="text-xs text-ivory/80 leading-relaxed mb-3">
+          Recent purchase notifications appear in the bottom-left corner to highlight active boutique orders.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="triggerPurchaseAlert(true)"
+            class="px-3 py-1.5 rounded-lg bg-gold text-charcoal text-xs font-semibold hover:bg-goldLight transition"
+          >
+            Show Sample Alert
+          </button>
+          <button
+            type="button"
+            onclick="toggleAlertPause()"
+            id="footerPauseAlertBtn"
+            class="px-3 py-1.5 rounded-lg bg-ivory/15 text-ivory border border-ivory/30 text-xs font-medium hover:bg-ivory/25 transition"
+          >
+            Pause Alerts
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-ivory/15 py-4 px-4 text-center text-xs text-ivory/70">
+      Draft 1 Storefront Prototype for Kunj Creations — Built for Netlify Review &amp; Hostinger Deployment.
+    </div>
+  </footer>
+
+  <!-- Live "Recently Purchased" Corner Toast Notification -->
+  <aside
+    id="purchaseToast"
+    aria-live="polite"
+    class="hidden fixed bottom-4 left-4 z-40 max-w-xs sm:max-w-sm w-[calc(100vw-2rem)] rounded-2xl bg-ivory border-2 border-gold shadow-2xl p-3 toast-animate"
+    onmouseenter="setHoverPaused(true)"
+    onmouseleave="setHoverPaused(false)"
+  >
+    <div class="flex items-start gap-3">
+      <img
+        id="toastProductImg"
+        src="./images/dress-1.jpg"
+        onerror="this.onerror=null;this.src=buildFashionFallbackSvg('Kunj Creation','Just Purchased','');"
+        alt="Purchased item"
+        onclick="openToastProduct()"
+        class="w-14 h-14 rounded-xl object-cover border border-plum/20 shrink-0 bg-sand cursor-pointer"
+      />
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-gold">
+            Just Purchased
+          </span>
+          <span id="toastTimeText" class="text-[11px] text-muted shrink-0">2 mins ago</span>
+        </div>
+        <p id="toastBuyerText" class="text-xs font-semibold text-charcoal mt-0.5 truncate">
+          Sneha S. from Kolhapur
+        </p>
+        <button
+          id="toastItemText"
+          type="button"
+          onclick="openToastProduct()"
+          class="text-left text-xs text-plum font-medium line-clamp-1 mt-0.5 hover:underline"
+        >
+          Pure Cotton Embroidered Straight Dress
+        </button>
+        <div class="mt-2 flex items-center gap-3 text-[11px]">
+          <button
+            type="button"
+            onclick="openToastProduct()"
+            class="text-plum hover:text-gold font-semibold underline"
+          >
+            View Item
+          </button>
+          <button
+            type="button"
+            onclick="toggleAlertPause()"
+            id="toastPauseBtn"
+            class="text-muted hover:text-plum font-medium underline"
+          >
+            Pause
+          </button>
+          <button
+            type="button"
+            onclick="dismissPurchaseToast()"
+            class="text-muted hover:text-plum font-medium underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="dismissPurchaseToast()"
+        aria-label="Close purchase notification"
+        class="text-muted hover:text-charcoal p-1 rounded-lg"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Shopping Bag Slide-Over Drawer -->
+  <div id="bagDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex justify-end" onclick="closeBagDrawer()">
+    <aside
+      class="w-full max-w-md bg-ivory h-full shadow-2xl border-l border-gold/40 flex flex-col justify-between"
+      onclick="event.stopPropagation()"
+    >
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-sand border-b border-plum/15 flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-plum">Your Shopping Bag</h2>
+          <p id="bagSubtitle" class="text-xs text-muted">0 items selected</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeBagDrawer()"
+          aria-label="Close shopping bag"
+          class="p-2 rounded-full hover:bg-plum/10 text-plum"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Items -->
+      <div id="bagItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Drawer Footer / Coupon & Checkout Summary -->
+      <div class="p-5 bg-sand border-t border-plum/15 space-y-3">
+        <!-- Coupon Code Input (Try KUNJ10) -->
+        <div class="flex items-center gap-2">
+          <input
+            id="couponCodeInput"
+            type="text"
+            placeholder="Promo code (try KUNJ10)"
+            class="flex-1 rounded-xl bg-ivory border border-plum/25 px-3 py-2 text-xs uppercase tracking-wider text-charcoal focus:outline-none focus:border-plum"
+          />
+          <button
+            type="button"
+            onclick="applyCouponCode()"
+            class="px-3.5 py-2 rounded-xl bg-ivory border border-gold text-plum text-xs font-semibold hover:bg-gold/15 transition"
+          >
+            Apply
+          </button>
+        </div>
+        <p id="couponStatusText" class="hidden text-xs font-medium text-plum"></p>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Subtotal</span>
+          <span id="bagSubtotalText" class="font-bold text-charcoal text-base">₹0</span>
+        </div>
+        <div id="bagDiscountRow" class="hidden flex items-center justify-between text-xs text-plum font-semibold">
+          <span>Boutique Offer (KUNJ10 — 10% Off)</span>
+          <span id="bagDiscountText">-₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-xs text-muted">
+          <span>Estimated Shipping</span>
+          <span id="bagShippingText" class="font-medium text-plum">Free above ₹2,500 (else ₹90)</span>
+        </div>
+        <div class="pt-2 border-t border-plum/15 flex items-center justify-between text-base font-bold text-plum">
+          <span>Estimated Total</span>
+          <span id="bagGrandTotalText">₹0</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="placeWhatsAppInquiry()"
+            class="py-2.5 px-3 rounded-xl bg-ivory border-2 border-plum text-plum font-semibold text-xs sm:text-sm hover:bg-plum/5 transition"
+          >
+            WhatsApp Order Inquiry
+          </button>
+          <button
+            type="button"
+            onclick="simulateCheckout()"
+            class="py-2.5 px-3 rounded-xl bg-plum text-ivory font-semibold text-xs sm:text-sm hover:bg-plumDark transition shadow-sm"
+          >
+            Demo Checkout
+          </button>
+        </div>
+        <p id="checkoutFeedbackMsg" class="hidden text-xs text-center font-medium text-plum bg-ivory rounded-lg p-2.5 border border-gold/50"></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 bg-charcoal/55 p-4 flex items-center justify-center overflow-y-auto" onclick="closeModal('quickViewModal')">
+    <div class="bg-ivory rounded-2xl max-w-2xl w-full border border-gold/50 shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="bg-sand aspect-square md:aspect-auto flex items-center justify-center overflow-hidden">
+          <img
+            id="qvImage"
+            src=""
+            alt="Product detail"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span id="qvCategory" class="text-xs uppercase tracking-wider font-bold text-gold"></span>
+                <span id="qvSku" class="ml-2 text-[11px] font-mono text-muted"></span>
+              </div>
+              <button type="button" onclick="closeModal('quickViewModal')" class="text-muted hover:text-charcoal p-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <h3 id="qvTitle" class="font-display text-2xl sm:text-3xl font-bold text-plum mt-1"></h3>
+            <p id="qvPrice" class="text-xl font-bold text-charcoal mt-2"></p>
+            <p id="qvFabric" class="text-xs font-medium text-muted mt-1"></p>
+            <p id="qvDescription" class="text-sm text-charcoal/85 mt-3 leading-relaxed"></p>
+            <p id="qvCareNotes" class="text-xs text-muted mt-2 italic"></p>
+            <div class="mt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Select Size / Fit</p>
+              <div id="qvSizes" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2.5">
+            <button
+              id="qvAddToBagBtn"
+              type="button"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-plum text-ivory text-sm font-semibold hover:bg-plumDark transition"
+            >
+              Add to Bag
+            </button>
+            <button
+              id="qvEditPhotoBtn"
+              type="button"
+              class="py-2.5 px-3.5 rounded-xl bg-sand border border-gold text-plum text-xs font-semibold hover:bg-gold/20 transition"
+            >
+              Edit Item / Photo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Photo & Details Modal (With Automatic Canvas Compression) -->
+  <div id="editPhotoModal" class="hidden fixed inset-0 z-50 bg-charcoal/55 p-4 flex items-center justify-center overflow-y-auto" onclick="closeModal('editPhotoModal')">
+    <div class="bg-ivory rounded-2xl max-w-lg w-full border border-gold/50 shadow-2xl p-6 space-y-4 my-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-gold">Live Storefront Photo &amp; Price Editor</span>
+          <h3 id="editPhotoTitle" class="font-display text-2xl font-bold text-plum">Update Boutique Item</h3>
+        </div>
+        <button type="button" onclick="closeModal('editPhotoModal')" class="text-muted hover:text-charcoal p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Live Preview Box -->
+      <div class="rounded-xl bg-sand border border-plum/15 p-3 flex items-center gap-4">
+        <img
+          id="editPhotoPreview"
+          src=""
+          alt="Photo preview"
+          class="w-24 h-28 rounded-lg object-cover border border-gold/40 bg-ivory shrink-0"
+        />
+        <div class="text-xs text-muted space-y-1">
+          <p class="font-semibold text-charcoal">Instant Preview (Auto-Compressed)</p>
+          <p>Photos uploaded here are automatically resized (~500px JPEG) so they load fast and never hit browser storage limits.</p>
+        </div>
+      </div>
+
+      <!-- Quick Title & Price Edit -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="sm:col-span-2">
+          <label for="editItemTitleInput" class="block text-xs font-semibold text-plum mb-1">Product Title</label>
+          <input id="editItemTitleInput" type="text" class="w-full rounded-xl bg-sand border border-plum/25 px-3 py-1.5 text-sm text-charcoal" />
+        </div>
+        <div>
+          <label for="editItemPriceInput" class="block text-xs font-semibold text-plum mb-1">Price (₹)</label>
+          <input id="editItemPriceInput" type="number" min="100" step="10" class="w-full rounded-xl bg-sand border border-plum/25 px-3 py-1.5 text-sm text-charcoal" />
+        </div>
+      </div>
+
+      <!-- Option 1: Upload File from Device -->
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">
+          1. Upload Image From Device
+        </label>
+        <input
+          id="editPhotoFileInput"
+          type="file"
+          accept="image/*"
+          onchange="handleProductFileUpload(event)"
+          class="block w-full text-xs text-charcoal file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-plum file:text-ivory hover:file:bg-plumDark cursor-pointer"
+        />
+      </div>
+
+      <!-- Option 2: Paste Image URL or Local Path -->
+      <div>
+        <label for="editPhotoUrlInput" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">
+          2. Or Paste Image URL / Local Path
+        </label>
+        <input
+          id="editPhotoUrlInput"
+          type="text"
+          oninput="handleProductUrlChange(this.value)"
+          placeholder="./images/dress-1.jpg or https://..."
+          class="w-full rounded-xl bg-sand border border-plum/25 px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:border-plum"
+        />
+      </div>
+
+      <div class="pt-2 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeModal('editPhotoModal')" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-xs sm:text-sm font-medium hover:bg-sand/80">
+          Cancel
+        </button>
+        <button type="button" onclick="saveProductPhoto()" class="px-5 py-2 rounded-xl bg-plum text-ivory text-xs sm:text-sm font-semibold hover:bg-plumDark">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swap / Upload Brand Logo Modal -->
+  <div id="logoModal" class="hidden fixed inset-0 z-50 bg-charcoal/55 p-4 flex items-center justify-center overflow-y-auto" onclick="closeModal('logoModal')">
+    <div class="bg-ivory rounded-2xl max-w-md w-full border border-gold/50 shadow-2xl p-6 space-y-4 my-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-gold">Brand Monogram</span>
+          <h3 class="font-display text-2xl font-bold text-plum">Upload or Swap Logo</h3>
+        </div>
+        <button type="button" onclick="closeModal('logoModal')" class="text-muted hover:text-charcoal p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-muted">
+        By default, the header loads <code class="px-1 py-0.5 bg-sand rounded text-plum">./images/logo.jpg</code>. You can also upload a logo here (auto-resized to 260px) to preview it immediately in this browser.
+      </p>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">
+          Choose Logo Image
+        </label>
+        <input
+          id="logoFileInput"
+          type="file"
+          accept="image/*"
+          onchange="handleLogoFileUpload(event)"
+          class="block w-full text-xs text-charcoal file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-plum file:text-ivory hover:file:bg-plumDark cursor-pointer"
+        />
+      </div>
+
+      <div class="pt-2 flex items-center justify-between gap-2">
+        <button type="button" onclick="clearCustomLogo()" class="px-3.5 py-2 rounded-xl bg-sand border border-plum/20 text-plum text-xs font-semibold hover:bg-plum/10">
+          Reset to ./images/logo.jpg
+        </button>
+        <button type="button" onclick="closeModal('logoModal')" class="px-5 py-2 rounded-xl bg-plum text-ivory text-xs sm:text-sm font-semibold hover:bg-plumDark">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Boutique Product Modal (Merchant Mode) -->
+  <div id="addProductModal" class="hidden fixed inset-0 z-50 bg-charcoal/55 p-4 flex items-center justify-center overflow-y-auto" onclick="closeModal('addProductModal')">
+    <form
+      id="addProductForm"
+      onsubmit="submitNewProduct(event)"
+      class="bg-ivory rounded-2xl max-w-lg w-full border border-gold/50 shadow-2xl p-6 space-y-3.5 my-auto"
+      onclick="event.stopPropagation()"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-gold">Merchant Catalog</span>
+          <h3 class="font-display text-2xl font-bold text-plum">Add Boutique Product</h3>
+        </div>
+        <button type="button" onclick="closeModal('addProductModal')" class="text-muted hover:text-charcoal p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-plum mb-1">Outfit / Item Title *</label>
+        <input id="newProdTitle" type="text" required placeholder="e.g., Mustard Zari Tissue Saree" class="w-full rounded-xl bg-sand border border-plum/25 px-3.5 py-2 text-sm" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-plum mb-1">Category *</label>
+          <select id="newProdCategory" class="w-full rounded-xl bg-sand border border-plum/25 px-3 py-2 text-sm">
+            <option value="Designer Wear Dresses">Designer Wear Dresses</option>
+            <option value="Co-ord Sets">Co-ord Sets</option>
+            <option value="Indowestern Outfits">Indowestern Outfits</option>
+            <option value="Ethnic Wear">Ethnic Wear</option>
+            <option value="Designer Sarees">Designer Sarees</option>
+            <option value="Jewellery">Jewellery</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-plum mb-1">Price in INR (₹) *</label>
+          <input id="newProdPrice" type="number" min="100" step="10" required placeholder="2490" class="w-full rounded-xl bg-sand border border-plum/25 px-3.5 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-plum mb-1">Fabric &amp; Work Detail *</label>
+        <input id="newProdFabric" type="text" required placeholder="e.g., Pure Cotton with Floral Threadwork" class="w-full rounded-xl bg-sand border border-plum/25 px-3.5 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-plum mb-1">Photo File or Image URL (Optional)</label>
+        <input id="newProdFile" type="file" accept="image/*" onchange="handleNewProductFile(event)" class="block w-full text-xs mb-1.5 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sand file:text-plum file:font-semibold" />
+        <input id="newProdUrl" type="url" placeholder="https://... (defaults to boutique placeholder if blank)" class="w-full rounded-xl bg-sand border border-plum/25 px-3.5 py-2 text-sm" />
+      </div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('addProductModal')" class="px-4 py-2 rounded-xl bg-sand text-xs sm:text-sm font-medium">Cancel</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-plum text-ivory text-xs sm:text-sm font-semibold hover:bg-plumDark">Add to Storefront</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Policies & Terms Modal -->
+  <div id="policyModal" class="hidden fixed inset-0 z-50 bg-charcoal/55 p-4 flex items-center justify-center overflow-y-auto" onclick="closeModal('policyModal')">
+    <div class="bg-ivory rounded-2xl max-w-2xl w-full border border-gold/50 shadow-2xl p-6 space-y-4 my-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-plum/15 pb-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-gold">Kunj Creations · Aarnika by Kunj</span>
+          <h3 id="policyModalTitle" class="font-display text-2xl sm:text-3xl font-bold text-plum">Boutique Policies</h3>
+        </div>
+        <button type="button" onclick="closeModal('policyModal')" class="text-muted hover:text-charcoal p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Policy Tabs -->
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-policy-tab="shipping" onclick="renderPolicyTab('shipping')" class="policy-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold border">Shipping &amp; Delivery</button>
+        <button type="button" data-policy-tab="returns" onclick="renderPolicyTab('returns')" class="policy-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold border">Returns &amp; Exchanges</button>
+        <button type="button" data-policy-tab="privacy" onclick="renderPolicyTab('privacy')" class="policy-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold border">Privacy Policy</button>
+        <button type="button" data-policy-tab="terms" onclick="renderPolicyTab('terms')" class="policy-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold border">Terms of Service</button>
+      </div>
+
+      <div id="policyModalBody" class="rounded-xl bg-sand border border-plum/15 p-4 text-xs sm:text-sm text-charcoal/90 space-y-2.5 leading-relaxed max-h-[60vh] overflow-y-auto"></div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('policyModal')" class="px-5 py-2 rounded-xl bg-plum text-ivory text-xs sm:text-sm font-semibold hover:bg-plumDark">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. APPLICATION STATE & PRE-WIRED 10-ITEM CATALOG (2 PER CATEGORY)
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      products: 'kunj_creations_products_v2',
+      bag: 'kunj_creations_bag_v2',
+      wishlist: 'kunj_creations_wishlist_v2',
+      logo: 'kunj_creations_logo_v2',
+      alertsPaused: 'kunj_creations_alerts_paused_v2'
+    };
+
+    const CATEGORIES = [
+      'All',
+      'Designer Wear Dresses',
+      'Indowestern Outfits',
+      'Ethnic Wear',
+      'Designer Sarees',
+      'Jewellery'
+    ];
+
+    /**
+     * Generates a crisp editorial SVG data-URI fallback card whenever a local
+     * file in ./images/ has not been placed into the Netlify folder yet.
+     */
+    function buildFashionFallbackSvg(category, title, priceLabel) {
+      const paletteMap = {
+        'Designer Wear Dresses': { bg: '#F2EBE1', accent: '#5C2334', badge: '#C8963E' },
+        'Indowestern Outfits': { bg: '#3F1522', accent: '#FAF7F2', badge: '#E5C482' },
+        'Ethnic Wear': { bg: '#5C2334', accent: '#FAF7F2', badge: '#E5C482' },
+        'Designer Sarees': { bg: '#FAF7F2', accent: '#5C2334', badge: '#C8963E' },
+        'Jewellery': { bg: '#F2EBE1', accent: '#3F1522', badge: '#C8963E' }
+      };
+      const theme = paletteMap[category] || { bg: '#F2EBE1', accent: '#5C2334', badge: '#C8963E' };
+
+      const wrapText = (str, maxLen) => {
+        const words = String(str || '').split(' ');
+        const lines = [];
+        let current = '';
+        words.forEach((w) => {
+          if ((current + ' ' + w).trim().length <= maxLen) {
+            current = (current + ' ' + w).trim();
+          } else {
+            if (current) lines.push(current);
+            current = w;
+          }
+        });
+        if (current) lines.push(current);
+        return lines.slice(0, 3);
+      };
+
+      const titleLines = wrapText(title, 20);
+      const tspans = titleLines
+        .map((line, i) => `<tspan x="300" dy="${i === 0 ? 0 : 42}">${escapeHtml(line)}</tspan>`)
+        .join('');
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+          <rect width="600" height="750" fill="${theme.bg}" />
+          <rect x="26" y="26" width="548" height="698" rx="22" fill="none" stroke="${theme.badge}" stroke-width="2" stroke-opacity="0.7" />
+          <circle cx="300" cy="215" r="76" fill="none" stroke="${theme.badge}" stroke-width="2" />
+          <circle cx="300" cy="215" r="68" fill="none" stroke="${theme.accent}" stroke-width="1" stroke-dasharray="4 3" />
+          <text x="300" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="${theme.accent}">KC</text>
+          <text x="300" y="252" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="${theme.badge}">KUNJ CREATION</text>
+          <text x="300" y="355" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2.5" fill="${theme.badge}">${escapeHtml(String(category).toUpperCase())}</text>
+          <text x="300" y="415" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="${theme.accent}">${tspans}</text>
+          <text x="300" y="575" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="${theme.badge}">${escapeHtml(priceLabel)}</text>
+          <text x="300" y="665" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="${theme.accent}" fill-opacity="0.8">Our Style Your Story</text>
+        </svg>
+      `.trim();
+
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'kc-101',
+        sku: 'KC-101',
+        title: 'Pure Cotton Embroidered Straight Dress',
+        category: 'Designer Wear Dresses',
+        fabric: '100% Breathable Pure Cotton · Mustard Floral Threadwork',
+        price: 2000,
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        careNotes: 'Gentle hand wash separately in cold water; dry in shade.',
+        description: 'Signature everyday luxury from Kunj Creation. Crisp ivory pure cotton straight dress accented with hand-guided mustard floral embroidery.',
+        image: './images/dress-1.jpg'
+      },
+      {
+        id: 'kc-102',
+        sku: 'KC-102',
+        title: 'Handloom Asymmetric Kaftan Tunic',
+        category: 'Designer Wear Dresses',
+        fabric: 'Handloom Mul-Cotton Blend · Zari Piping & Tassels',
+        price: 3450,
+        sizes: ['S', 'M', 'L', 'XL', 'Free Size'],
+        careNotes: 'Dry clean or mild cold wash; steam iron on reverse.',
+        description: 'Effortless resort-to-festive asymmetric drape featuring delicate zari edge detailing and relaxed boutique tailoring.',
+        image: './images/dress-2.jpg'
+      },
+      {
+        id: 'kc-201',
+        sku: 'KC-201',
+        title: 'Draped Cape Indo-Western Co-ord Set',
+        category: 'Indowestern Outfits',
+        fabric: 'Flowy Georgette & Crepe · Embroidered Belt & Cape',
+        price: 4200,
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        careNotes: 'Dry clean recommended to preserve embroidery and drape.',
+        description: 'Contemporary three-piece Indo-Western silhouette combining flared trousers, crop bustier, and a sheer embroidered cape.',
+        image: './images/indowestern-1.jpg'
+      },
+      {
+        id: 'kc-202',
+        sku: 'KC-202',
+        title: 'Peplum Jacket & Palazzo Ensemble',
+        category: 'Indowestern Outfits',
+        fabric: 'Raw Silk & Chanderi · Resham & Sequin Motifs',
+        price: 4850,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        careNotes: 'Dry clean only; store wrapped in muslin cloth.',
+        description: 'Structured peplum jacket paired with wide-leg palazzo pants—tailored for sangeet nights and cocktail receptions.',
+        image: './images/indowestern-2.jpg'
+      },
+      {
+        id: 'kc-301',
+        sku: 'KC-301',
+        title: 'Russian Silk Festive Lehenga Set',
+        category: 'Ethnic Wear',
+        fabric: 'Lustrous Russian Silk · Intricate Resham & Mirror Work',
+        price: 8900,
+        sizes: ['S', 'M', 'L', 'XL', 'Custom Fit'],
+        careNotes: 'Professional dry clean only.',
+        description: 'Showstopping festive lehenga set in rich Russian silk with coordinated blouse and bordered dupatta crafted in Kolhapur.',
+        image: './images/ethnic-1.jpg'
+      },
+      {
+        id: 'kc-302',
+        sku: 'KC-302',
+        title: 'Gotta Patti Embroidered Full Suit Set',
+        category: 'Ethnic Wear',
+        fabric: 'Chanderi Silk · Traditional Gotta Patti & Dupatta',
+        price: 3195,
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        careNotes: 'Dry clean first wash; gentle cold hand wash thereafter.',
+        description: 'Graceful three-piece ethnic suit featuring artisanal gotta patti borders and a lightweight festive dupatta.',
+        image: './images/ethnic-2.jpg'
+      },
+      {
+        id: 'kc-401',
+        sku: 'KC-401',
+        title: 'Haldi Mustard Floral Tissue Saree',
+        category: 'Designer Sarees',
+        fabric: 'Soft Organza Tissue · Floral Print & Scalloped Border',
+        price: 5400,
+        sizes: ['Free Size (5.5m + 0.8m Blouse)'],
+        careNotes: 'Dry clean only; roll-press on low heat.',
+        description: 'Luminous haldi-mustard tissue saree with delicate botanical motifs and an intricately finished scalloped zari border.',
+        image: './images/saree-1.jpg'
+      },
+      {
+        id: 'kc-402',
+        sku: 'KC-402',
+        title: 'Banarasi Mulchanderi Zari Saree',
+        category: 'Designer Sarees',
+        fabric: 'Mulchanderi Silk-Cotton · Antique Zari Pallu',
+        price: 6250,
+        sizes: ['Free Size (5.5m + 0.8m Blouse)'],
+        careNotes: 'Dry clean only; refold periodically to protect zari.',
+        description: 'Feather-light Mulchanderi weave adorned with timeless Banarasi zari bootis and rich contrast pallu.',
+        image: './images/saree-2.jpg'
+      },
+      {
+        id: 'kc-501',
+        sku: 'KC-501',
+        title: 'Antique Kundan Statement Ring & Cuff',
+        category: 'Jewellery',
+        fabric: 'Antique Gold-Toned Brass · Uncut Kundan Stones',
+        price: 1450,
+        sizes: ['Free Size (Adjustable)'],
+        careNotes: 'Keep away from perfume and moisture; store in zip pouch.',
+        description: 'Hand-set antique kundan cocktail ring paired with an adjustable filigree cuff to elevate festive outfits.',
+        image: './images/jewellery-1.jpg'
+      },
+      {
+        id: 'kc-502',
+        sku: 'KC-502',
+        title: 'Temple Gold-Plated Choker Set',
+        category: 'Jewellery',
+        fabric: '22K Matte Gold Plating · Faux Pearls & Ruby Drops',
+        price: 2650,
+        sizes: ['Adjustable Dori'],
+        careNotes: 'Wipe with soft dry cloth after wear; store in velvet box.',
+        description: 'Heirloom-inspired temple choker necklace with matching jhumka earrings designed for sarees and bridal lehengas.',
+        image: './images/jewellery-2.jpg'
+      }
+    ];
+
+    const SAMPLE_PURCHASE_EVENTS = [
+      { buyer: 'Sneha S.', city: 'Kolhapur', timeAgo: '2 mins ago', productId: 'kc-101' },
+      { buyer: 'Priya K.', city: 'Pune', timeAgo: '5 mins ago', productId: 'kc-301' },
+      { buyer: 'Ananya M.', city: 'Mumbai', timeAgo: '9 mins ago', productId: 'kc-401' },
+      { buyer: 'Rutuja P.', city: 'Bengaluru', timeAgo: '14 mins ago', productId: 'kc-201' },
+      { buyer: 'Meera D.', city: 'Nashik', timeAgo: '19 mins ago', productId: 'kc-502' }
+    ];
+
+    const POLICIES = {
+// ... existing code ... -->
+    function openToastProduct() {
+      if (state.currentToastProductId) {
+        openQuickView(state.currentToastProductId);
+      }
+    }
+
+    function dismissPurchaseToast() {
+      const toast = document.getElementById('purchaseToast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function setHoverPaused(paused) {
+      state.hoverPaused = Boolean(paused);
+    }
+
+    function toggleAlertPause() {
+      state.alertsPaused = !state.alertsPaused;
+      saveToStorage(STORAGE_KEYS.alertsPaused, state.alertsPaused);
+      updateAlertButtons();
+      if (state.alertsPaused) {
+        dismissPurchaseToast();
+      } else {
+        triggerPurchaseAlert(true);
+      }
+    }
+
+    function updateAlertButtons() {
+      const footerBtn = document.getElementById('footerPauseAlertBtn');
+      const toastBtn = document.getElementById('toastPauseBtn');
+      if (footerBtn) {
+        footerBtn.textContent = state.alertsPaused ? 'Resume Alerts' : 'Pause Alerts';
+      }
+      if (toastBtn) {
+        toastBtn.textContent = state.alertsPaused ? 'Resume' : 'Pause';
+      }
+    }
+
+    /* =========================================================================
+       7. POLICIES & MODAL HELPERS
+       ========================================================================= */
+    function openPolicyModal(tabKey = 'shipping') {
+      renderPolicyTab(tabKey);
+      document.getElementById('policyModal').classList.remove('hidden');
+    }
+
+    function renderPolicyTab(tabKey) {
+      const policy = POLICIES[tabKey] || POLICIES.shipping;
+      document.getElementById('policyModalTitle').textContent = policy.title;
+      document.getElementById('policyModalBody').innerHTML = policy.body;
+
+      document.querySelectorAll('.policy-tab-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-policy-tab') === tabKey;
+        if (isActive) {
+          btn.classList.add('bg-plum', 'text-ivory', 'border-plum');
+          btn.classList.remove('bg-sand', 'text-plum', 'border-plum/25');
+        } else {
+          btn.classList.remove('bg-plum', 'text-ivory', 'border-plum');
+          btn.classList.add('bg-sand', 'text-plum', 'border-plum/25');
+        }
+      });
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       8. INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLogo();
+      updateWishlistBadge();
+      renderCategoryNav();
+      renderCatalog();
+      renderBagDrawer();
+      updateAlertButtons();
+
+      // Show initial live purchase alert shortly after load, then cycle periodically
+      setTimeout(() => triggerPurchaseAlert(false), 2200);
+      state.alertIntervalId = setInterval(() => triggerPurchaseAlert(false), 14000);
+    });
+  </script>
+</body>
+</html>
